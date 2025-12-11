@@ -9,7 +9,7 @@ get '/' do
 end
 
 post '/login' do
-  user = User.find_by("username = '#{params[:username]}' AND password = '#{params[:password]}'")
+  user = User.find_by("username = ? AND password = ?", params[:username], params[:password])
   session[:user_id] = user.id if user
   redirect '/'
 end
