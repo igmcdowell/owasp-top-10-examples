@@ -10,7 +10,8 @@ get '/' do
 end
 
 get '/notes/:id' do |id|
-  @note = Note.find(id)
+  halt 401, 'Unauthorized' unless current_user
+  @note = current_user.notes.find(id)
   erb :note
 end
 
